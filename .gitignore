@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+# 계정·비밀 정보는 올리지 않는다
+*accounts*.csv
+!accounts.example.csv
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
