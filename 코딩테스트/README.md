@@ -1,6 +1,6 @@
 # 코딩테스트
 
-백준 **94문제** (C++) · 프로그래머스 **6문제** (C++)
+백준 **95문제** (C++) · 프로그래머스 **6문제** (C++)
 
 | 저장소 | 내용 |
 |---|---|
@@ -11,7 +11,7 @@
 
 | 유형 | 문제 수 |
 |---|---:|
-| 그래프 탐색 (DFS·BFS) | 17 |
+| 그래프 탐색 (DFS·BFS) | 18 |
 | 동적 계획법 | 15 |
 | 완전 탐색·백트래킹 | 14 |
 | 수학·문자열·구현 | 14 |
@@ -26,6 +26,7 @@
 
 | 날짜 | 문제 | 유형 | 막힌 점과 배운 점 |
 |---|---|---|---|
+| 2026-12-28 | [16236 아기상어](./백준/16236_babyshark.cpp) | 그래프 탐색 (DFS·BFS) | 1. 거리가 같은 목표지점시 우선순위(탐색방향의 순서가 최종 위치의 순서 보장x) 2.거리를 측정하는 BFS(dist[nc][nr] = dist[cc][cr] + 1) 너무 중요하고 이 코드는 정답이 아니다. 1번 문제를 해결하지 못하였다 |
 
 ## 백준
 
@@ -33,7 +34,7 @@
 
 **그래프 탐색 (DFS·BFS)**
 
-[1012](https://github.com/8t-truck/baek_joon/blob/main/1012_cabbage.cpp) · [1260](https://github.com/8t-truck/baek_joon/blob/main/1260_DFS_BFS.cpp) · [1325](https://github.com/8t-truck/baek_joon/blob/main/1325_effective_hack.cpp) · [1743](https://github.com/8t-truck/baek_joon/blob/main/1743_run_from_garbage.cpp) · [2178](https://github.com/8t-truck/baek_joon/blob/main/2178_maze_navigation.cpp) · [2573](https://github.com/8t-truck/baek_joon/blob/main/2573_iceberg.cpp) · [2606](https://github.com/8t-truck/baek_joon/blob/main/2606_virus.cpp) · [7569](https://github.com/8t-truck/baek_joon/blob/main/7569_tomato.cpp) · [7576](https://github.com/8t-truck/baek_joon/blob/main/7576_tomato.cpp) · [10026](https://github.com/8t-truck/baek_joon/blob/main/10026_color_blindness.cpp) · [11724](https://github.com/8t-truck/baek_joon/blob/main/11724_connected_components.cpp) · [11725](https://github.com/8t-truck/baek_joon/blob/main/11725_find_root_node.cpp) · [14940](https://github.com/8t-truck/baek_joon/blob/main/14940_easy_short_cut.cpp) · [16953](https://github.com/8t-truck/baek_joon/blob/main/16953_AtoB.cpp) · [21736](https://github.com/8t-truck/baek_joon/blob/main/21736_I_need_friends.cpp) · [24479](https://github.com/8t-truck/baek_joon/blob/main/24479_algorithm_study.cpp) · [24480](https://github.com/8t-truck/baek_joon/blob/main/24480_algorithm_class.cpp)
+[1012](https://github.com/8t-truck/baek_joon/blob/main/1012_cabbage.cpp) · [1260](https://github.com/8t-truck/baek_joon/blob/main/1260_DFS_BFS.cpp) · [1325](https://github.com/8t-truck/baek_joon/blob/main/1325_effective_hack.cpp) · [1743](https://github.com/8t-truck/baek_joon/blob/main/1743_run_from_garbage.cpp) · [2178](https://github.com/8t-truck/baek_joon/blob/main/2178_maze_navigation.cpp) · [2573](https://github.com/8t-truck/baek_joon/blob/main/2573_iceberg.cpp) · [2606](https://github.com/8t-truck/baek_joon/blob/main/2606_virus.cpp) · [7569](https://github.com/8t-truck/baek_joon/blob/main/7569_tomato.cpp) · [7576](https://github.com/8t-truck/baek_joon/blob/main/7576_tomato.cpp) · [10026](https://github.com/8t-truck/baek_joon/blob/main/10026_color_blindness.cpp) · [11724](https://github.com/8t-truck/baek_joon/blob/main/11724_connected_components.cpp) · [11725](https://github.com/8t-truck/baek_joon/blob/main/11725_find_root_node.cpp) · [14940](https://github.com/8t-truck/baek_joon/blob/main/14940_easy_short_cut.cpp) · [16236](./백준/16236_babyshark.cpp) · [16953](https://github.com/8t-truck/baek_joon/blob/main/16953_AtoB.cpp) · [21736](https://github.com/8t-truck/baek_joon/blob/main/21736_I_need_friends.cpp) · [24479](https://github.com/8t-truck/baek_joon/blob/main/24479_algorithm_study.cpp) · [24480](https://github.com/8t-truck/baek_joon/blob/main/24480_algorithm_class.cpp)
 
 **최단 경로·그래프**
 
