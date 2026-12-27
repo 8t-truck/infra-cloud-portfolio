@@ -24,13 +24,17 @@ flowchart LR
 
 파란색이 내가 맡은 모듈입니다.
 
-## 문제와 해결
+## 기록
 
-| # | 문제 | 문제상황 | 문제해결 | 상태 |
-|---:|---|---|---|---|
-| 1 | 자원을 만들고 지우는 순서를 정해야 함 | [문제상황](./문제상황/01-자원-생성-삭제-순서.md) | [문제해결](./문제해결/01-자원-생성-삭제-순서.md) | 작성 예정 |
-| 2 | 오류를 하나씩만 알려 주면 고치기 불편함 | [문제상황](./문제상황/02-오류를-하나씩만-알려-줌.md) | [문제해결](./문제해결/02-오류를-하나씩만-알려-줌.md) | 작성 예정 |
-| 3 | `dev` 브랜치의 CI가 계속 실패함 | [문제상황](./문제상황/03-dev-브랜치-CI-실패.md) | [문제해결](./문제해결/03-dev-브랜치-CI-실패.md) | 작성 예정 |
-| 4 | 필수 값이 비어 있어도 검증을 통과함 | [문제상황](./문제상황/04-빈-필수-값-통과.md) | [문제해결](./문제해결/04-빈-필수-값-통과.md) | 작성 예정 |
+- [문제상황](./문제상황)
+- [문제해결](./문제해결)
+- [배운점](./배운점)
 
-- [배운 점](./배운점)
+## 관련 PR·커밋
+
+- [InfraStruct PR #25](https://github.com/InfraTect/InfraStruct/pull/25)
+- [InfraStruct 이슈 #23](https://github.com/InfraTect/InfraStruct/issues/23)
+- [InfraStruct PR #42](https://github.com/InfraTect/InfraStruct/pull/42)
+- [InfraStruct PR #53](https://github.com/InfraTect/InfraStruct/pull/53)
+- [InfraStruct PR #58](https://github.com/InfraTect/InfraStruct/pull/58)
+- [InfraStruct 이슈 #54](https://github.com/InfraTect/InfraStruct/issues/54)

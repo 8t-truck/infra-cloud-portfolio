@@ -20,12 +20,18 @@
 
 일부 화면과 로그인 코드는 다른 프론트엔드 팀원과 함께 수정했습니다. 아래에는 내 커밋으로 확인되는 내용을 적었습니다.
 
-## 문제와 해결
+## 기록
 
-| # | 문제 | 문제상황 | 문제해결 | 상태 |
-|---:|---|---|---|---|
-| 1 | 토큰이 만료되면 여러 요청이 한꺼번에 실패함 | [문제상황](./문제상황/01-토큰-만료-동시-요청-실패.md) | [문제해결](./문제해결/01-토큰-만료-동시-요청-실패.md) | 작성 예정 |
-| 2 | 모바일에서 팝업 뒤 화면이 같이 스크롤됨 | [문제상황](./문제상황/02-모바일-팝업-스크롤.md) | [문제해결](./문제해결/02-모바일-팝업-스크롤.md) | 작성 예정 |
-| 3 | 화면마다 작성 시간 처리가 다름 | [문제상황](./문제상황/03-작성-시간-처리-불일치.md) | [문제해결](./문제해결/03-작성-시간-처리-불일치.md) | 작성 예정 |
+- [문제상황](./문제상황)
+- [문제해결](./문제해결)
+- [배운점](./배운점)
 
-- [배운 점](./배운점)
+## 관련 PR·커밋
+
+- [커밋 67c3f3f](https://github.com/classic-daramg/client/commit/67c3f3f)
+- [현재 코드](https://github.com/classic-daramg/client/blob/main/src/lib/apiClient.ts)
+- [커밋 219c5b5](https://github.com/classic-daramg/client/commit/219c5b5)
+- [useBodyScrollLock](https://github.com/classic-daramg/client/blob/main/src/hooks/useBodyScrollLock.ts)
+- [커밋 060523a](https://github.com/classic-daramg/client/commit/060523a)
+- [dateUtils](https://github.com/classic-daramg/client/blob/main/src/lib/dateUtils.ts)
+- [커밋 6df2d27](https://github.com/classic-daramg/client/commit/6df2d27)
