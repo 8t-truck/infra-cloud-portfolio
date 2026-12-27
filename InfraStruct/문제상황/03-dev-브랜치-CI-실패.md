@@ -2,4 +2,12 @@
 
 [← InfraStruct](../) · [문제해결 보기 →](../문제해결/03-dev-브랜치-CI-실패.md)
 
-9월에 여러 PR을 합친 뒤 `dev`의 테스트 코드가 컴파일되지 않았습니다. 12월에 각자 맡은 모듈을 점검하다가 원인을 찾았습니다.
+## 상황
+
+
+## 영향
+
+
+## 참고 자료
+
+- [InfraStruct PR #53](https://github.com/InfraTect/InfraStruct/pull/53)

@@ -2,4 +2,12 @@
 
 [← 차곡차곡](../) · [문제해결 보기 →](../문제해결/01-AWS-첫-배포-실패.md)
 
-로컬에서는 검증을 마쳤지만, 실제 AWS에 처음 배포할 때 이미지를 ECR에 올리는 과정이 세 단계에서 차례로 실패했습니다.
+## 상황
+
+
+## 영향
+
+
+## 참고 자료
+
+- [32_Wolgye-debugging-backend PR #45](https://github.com/2026-KW-HACKATHON/32_Wolgye-debugging-backend/pull/45)

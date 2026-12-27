@@ -2,8 +2,15 @@
 
 [← InfraStruct](../) · [← 문제상황 보기](../문제상황/03-dev-브랜치-CI-실패.md)
 
-상태: **수정 완료, 리뷰 대기 중**
+## 원인
 
-**원인**: 한 PR은 메서드 반환 타입을 바꿨고, 다른 PR의 테스트는 예전 타입을 쓰고 있었습니다. 각 PR은 따로 보면 정상이었지만 합치면 깨졌습니다.
 
-**해결**: 테스트 코드를 새 반환 타입에 맞췄고 전체 빌드가 통과했습니다. ([#53](https://github.com/InfraTect/InfraStruct/pull/53), 리뷰 대기 중)
+## 해결 과정
+
+
+## 결과
+
+
+## 참고 자료
+
+- [InfraStruct PR #53](https://github.com/InfraTect/InfraStruct/pull/53)
