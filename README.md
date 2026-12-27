@@ -10,6 +10,7 @@
 | **[차곡차곡](./차곡차곡)** | 빌라 이중주차 관리와 빈자리 공유 서비스 | 팀장, 백엔드·배포, 홈서버 |
 | **[InfraStruct](./InfraStruct)** | Java 코드로 클라우드 자원을 선언하는 IaC 프레임워크 | 실행 계획·검증 모듈 |
 | **[클래식 다람쥐](./클래식다람쥐)** | 클래식 음악 커뮤니티 | 프론트엔드 |
+| **[MyStudio](./MyStudio)** | C/C++ 코딩테스트용 macOS IDE | 개인 프로젝트 (AI 도구로 구현) |
 
 모든 프로젝트는 같은 폴더 구조를 씁니다.
 
@@ -44,6 +45,7 @@
 | [classic-daramg](https://github.com/classic-daramg) | 클래식 다람쥐: [프론트엔드](https://github.com/classic-daramg/client) · [백엔드](https://github.com/classic-daramg/server) |
 | [ApplicationSoftware-Project](https://github.com/ApplicationSoftware-Project) | No More Receipts(영수증 지출 관리, 팀 프로젝트): [백엔드](https://github.com/ApplicationSoftware-Project/AppDevelop) · [데스크톱 앱](https://github.com/ApplicationSoftware-Project/FrontEnd) |
 | 개인 | [서버 응급실](https://github.com/8t-truck/linux-exercise): 리눅스 서버 장애 진단 연습 사이트 |
+| 개인 | [MyStudio](https://github.com/8t-truck/MyStudio): C/C++ 코딩테스트용 macOS IDE |
 
 ## 기록 원칙
 
