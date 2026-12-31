@@ -22,7 +22,7 @@
 - 공유 주차 요청·승인, 관리자 대시보드, 미등록 차량 제보 API ([#26](https://github.com/2026-KW-HACKATHON/32_Wolgye-debugging-backend/pull/26), [#27](https://github.com/2026-KW-HACKATHON/32_Wolgye-debugging-backend/pull/27), [#20](https://github.com/2026-KW-HACKATHON/32_Wolgye-debugging-backend/pull/20), [#55](https://github.com/2026-KW-HACKATHON/32_Wolgye-debugging-backend/pull/55))
 - 프론트엔드의 빌라별 주차 배치도 ([#57](https://github.com/2026-KW-HACKATHON/32_Wolgye-debugging-frontend/pull/57), [#58](https://github.com/2026-KW-HACKATHON/32_Wolgye-debugging-frontend/pull/58))
 - 부하테스트 ([1차 보고서](./부하테스트-1차))
-- 홈서버 구축과 운영 ([홈랩 운영](./홈랩-운영))
+- 홈서버 구축과 운영 ([홈랩 운영](./홈랩-운영), [상시 모니터링](./홈랩-운영/모니터링))
 
 ## 구조
 
@@ -47,6 +47,7 @@ flowchart LR
 - [문제해결](./문제해결)
 - [배운점](./배운점)
 - [홈랩 운영](./홈랩-운영): 홈서버 사양과 네트워크 구성
+- [홈서버 상시 모니터링](./홈랩-운영/모니터링): 서버 건강·성능 실시간 대시보드
 - [부하테스트 1차](./부하테스트-1차): 보고서, 원본 데이터, 스크립트
 
 ## 관련 PR·커밋

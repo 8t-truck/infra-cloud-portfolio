@@ -1,0 +1,17 @@
+[Unit]
+Description=perfmon 홈서버 상시 모니터 (대시보드 127.0.0.1:9099)
+After=default.target
+
+[Service]
+WorkingDirectory=%h/deploy/perfmon
+# 사용자 systemd 가 docker 그룹 추가 전에 시작돼 그룹이 없을 수 있어 sg 로 docker 그룹을 붙여 실행
+ExecStart=/usr/bin/sg docker -c "exec /usr/bin/python3 %h/deploy/perfmon/monitor.py"
+Restart=always
+RestartSec=10
+Nice=10
+MemoryMax=300M
+StandardOutput=append:%h/deploy/perfmon/live/monitor.log
+StandardError=inherit
+
+[Install]
+WantedBy=default.target

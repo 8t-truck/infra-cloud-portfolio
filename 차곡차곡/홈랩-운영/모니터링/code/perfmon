@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# ./perfmon start [이름] | stop | status | report [runs/폴더]   상시 수집기: systemctl --user {status|restart} perfmon
+set -euo pipefail; umask 077
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"; cd "$HERE"
+WEB=chagok-web-1; LOGC=/etc/nginx/conf.d/00-perfmon.conf; BC=/etc/nginx/conf.d/01-perfmon-beacon.conf; H=/usr/share/nginx/html
+reload() { docker exec "$WEB" nginx -t >/dev/null 2>&1 && docker exec "$WEB" nginx -s reload >/dev/null 2>&1; }
+inject_log() {
+  docker exec "$WEB" test -f $LOGC && return 0
+  docker exec -i "$WEB" sh -c "cat > $LOGC" < inject/00-perfmon.conf
+  reload || { docker exec "$WEB" rm -f $LOGC; echo "nginx 설정 오류로 되돌렸습니다" >&2; return 1; }
+}
+inject_beacon() {
+  inject_log; docker exec "$WEB" test -f $BC && return 0
+  tar -C inject --owner=0 --group=0 --mode=644 -cf - __perf.js __perf.gif | docker exec -i "$WEB" tar -xf - -C $H
+  docker exec -i "$WEB" sh -c "cat > $BC" < inject/01-perfmon-beacon.conf
+  reload || { eject_beacon; echo "nginx 설정 오류로 되돌렸습니다" >&2; return 1; }
+}
+eject_beacon() { docker exec "$WEB" rm -f $BC $H/__perf.js $H/__perf.gif; reload || true; }
+live() { systemctl --user is-active -q perfmon; }
+tval() { python3 -c "import json,sys;print(json.load(open('test.json'))[sys.argv[1]])" "$1"; }
+case "${1:-}" in
+  start)
+    live || { echo "상시 수집기가 꺼져 있습니다: systemctl --user start perfmon"; exit 1; }
+    [ -f test.json ] && { echo "이미 테스트 중: $(tval dir)"; exit 1; }
+    name="${2:-}"; [[ "$name" != *[/[:space:]]* ]] || { echo "이름에 공백과 / 는 쓸 수 없습니다"; exit 1; }
+    D="runs/$(TZ=Asia/Seoul date +%Y%m%d_%H%M%S)${name:+_$name}"; mkdir -p "$D"; inject_beacon
+    python3 -c "import json,sys,time;json.dump({'name':sys.argv[1],'dir':sys.argv[2],'t0':time.time()},open('test.json','w'))" "$name" "$D"
+    echo "테스트 구간 기록 시작: $HERE/$D"; echo "대시보드: http://127.0.0.1:9099 (ssh -p <SSH포트> -L 9099:localhost:9099 <계정>@<서버>)" ;;
+  stop)
+    [ -f test.json ] || { echo "진행 중인 테스트가 없습니다"; exit 1; }
+    eject_beacon || echo "주의: 웹 설정을 되돌리지 못했습니다"; D=$(tval dir)
+    python3 monitor.py export "$D" "$(tval t0)" "$(date +%s.%N)"; rm -f test.json; echo "$D" > run.dir
+    echo "테스트 구간 종료, 화면 측정 설정 제거"; TZ=Asia/Seoul python3 report.py "$D" ;;
+  status)
+    systemctl --user --no-pager status perfmon 2>/dev/null | sed -n '1,3p' || true
+    if [ -f test.json ]; then echo "성능 테스트 기록 중: $(tval dir)"; else echo "성능 테스트: 없음 (상시 수집만)"; fi ;;
+  report) TZ=Asia/Seoul python3 report.py "${2:-$(cat run.dir)}" ;;
+  _inject_log) inject_log ;;
+  _inject) inject_beacon ;;
+  *) sed -n 2p "$0"; exit 1 ;;
+esac

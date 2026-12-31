@@ -9,17 +9,13 @@
 | 항목 | 사양 |
 |---|---|
 | 기종 | 삼성 노트북 (x86-64, 약 15년 사용) |
-| CPU | (작성 예정) |
-| RAM | 4GB |
-| 디스크 | (작성 예정) |
-| GPU | 없음 |
+| CPU | AMD 쿼드코어 최대 1.4GHz (4코어 4스레드) |
+| RAM | 4GB (OS에서 쓸 수 있는 용량 약 3GB) |
+| 디스크 | 삼성 mSATA SSD 128GB (MZMTD128) |
+| GPU | 별도 GPU 없음 (CPU 내장 그래픽) |
 | OS | Ubuntu Server 26.04 LTS |
 
-<!-- 빈칸은 홈서버에서 아래 명령으로 확인해 채운다
-lscpu | grep -E 'Model name|^CPU\(s\)|Thread|Core'
-lsblk -d -o NAME,SIZE,ROTA,MODEL    (ROTA 1 = HDD, 0 = SSD)
-free -h
--->
+CPU·디스크는 2026-12-31 `lscpu`, `lsblk`, `free`로 확인했습니다.
 
 ## 네트워크
 
@@ -43,3 +39,16 @@ flowchart LR
 - 외부 포트는 기본 22번이 아닌 다른 번호를 사용
 
 공인 IP, 내부 IP, 포트 번호, 계정 이름은 공개하지 않습니다.
+
+## 모니터링
+
+서버 상태를 항상 기록하고 맥북에서 SSH 터널로 실시간 대시보드를 봅니다. 자세한 내용: [홈서버 상시 모니터링](./모니터링)
+
+| 항목 | 내용 |
+|---|---|
+| 수집 | 자원 5초, 건강 항목 30초, SSD SMART 10분 간격. 14일 보관 |
+| 건강 항목 | 온도, 전원·배터리, 디스크, API 헬스체크, 인터넷 연결, 컨테이너 상태, 실패한 서비스, SSH 공격 시도(fail2ban), SSD 수명 |
+| 실행 | systemd 사용자 서비스 (Python 표준 라이브러리만 사용, 메모리 31MB) |
+| 접속 | 서버 안(127.0.0.1)에서만 열림. 밖에서는 SSH 터널 |
+
+<img src="./모니터링/images/dashboard-health.png" width="720" alt="홈서버 모니터 대시보드의 서버 건강 영역">

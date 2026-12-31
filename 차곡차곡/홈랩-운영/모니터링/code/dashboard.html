@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>차곡차곡 홈서버 모니터</title><style>
+:root{color-scheme:light;--bg:#f6f6f5;--card:#fff;--ink:#191919;--sub:#666;--line:#e6e6e4;--s1:#257de0;--s2:#f47230;--s3:#00b894;--bad:#c62828;--warn:#b26a00;--ok:#1b8a4b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--sub:#9c9c9c;--line:#2e2e2e;--s1:#338ced;--s2:#e76624;--s3:#00a888;--bad:#ff8a80;--warn:#ffb74d;--ok:#5fd38d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,"Noto Sans KR","Noto Sans CJK KR","NanumGothic",sans-serif}main{max-width:1240px;margin:auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}h1{font-size:20px;margin:0}h2{font-size:14px;margin:0 0 8px}h3{font-size:16px;margin:26px 0 10px}
+.sub{color:var(--sub);font-size:12px}button{font:inherit;padding:5px 11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}.v{font-size:24px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px;margin:10px 0}.full{margin:10px 0;overflow-x:auto}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:10px}
+svg{display:block;width:100%;height:170px}.lg{display:flex;gap:12px;font-size:12px;color:var(--sub);flex-wrap:wrap}.lg i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:13px}th{color:var(--sub);font-weight:500;text-align:right;white-space:nowrap}th:first-child,td:first-child,.l{text-align:left!important}td{text-align:right;font-variant-numeric:tabular-nums}th,td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}.ok{color:var(--ok);font-weight:600}ul{margin:0;padding-left:18px}code{font-size:12px;overflow-wrap:anywhere}
+#tip{position:fixed;display:none;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;box-shadow:0 2px 8px #0003}
+.st{display:flex;gap:16px;align-items:center;border-left:6px solid var(--ok)}.st.warn{border-left-color:var(--warn);font-weight:400}.st.bad{border-left-color:var(--bad);font-weight:400}.st .big{font-size:22px;font-weight:700;white-space:nowrap}
+.test{background:#fff4e5;border-color:#f0b35a;color:#6b4200}@media(prefers-color-scheme:dark){.test{background:#2a1f0d;color:#ffcf8a;border-color:#7a5a20}}
+</style></head><body><main><header><div><h1>차곡차곡 홈서버 모니터</h1><div class="sub" id="st">불러오는 중</div></div><div id="rg"></div></header>
+<div id="testbar"></div>
+<div class="card st" id="hstat"></div>
+<div class="tiles" id="htiles"></div>
+<div class="grid" id="hcharts"></div>
+<div class="two"><div class="card"><h2>컨테이너</h2><div id="cst"></div></div><div class="card"><h2>SSH 접속 시도가 많은 IP (24시간, fail2ban)</h2><div id="atk"></div></div></div>
+<h3>서비스 성능</h3>
+<div class="tiles" id="tiles"></div><div class="card full"><h2>병목 후보</h2><div id="find"></div></div><div class="grid" id="charts"></div>
+<div class="card full" id="pagesc"><h2>느린 화면 <span class="sub">성능 테스트 중에만 측정</span></h2><div id="pages"></div></div><div class="card full"><h2>느린 API</h2><div id="apis"></div></div>
+<div class="card full"><h2>200ms 넘게 실행된 DB 쿼리</h2><div id="sq"></div></div><div class="card full" id="agc"><h2>계정별 활동</h2><div id="ag"></div></div></main><div id="tip"></div><script>
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));let min=+(new URLSearchParams(location.search).get('min')??60),D,timer
+const f=(v,d=0)=>v==null?'–':v.toLocaleString('ko',{maximumFractionDigits:d}),ms=v=>v==null?'–':v>=1000?f(v/1000,1)+'초':f(v)+'ms',gb=v=>v==null?'–':f(v/2**30,1)+'GB'
+const tm=t=>{if(t==null)return'–';const o={hour12:false,timeZone:'Asia/Seoul'};return (D&&D.t1-D.t0>86400?new Date(t*1000).toLocaleString('ko',{...o,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):new Date(t*1000).toLocaleTimeString('ko',o))}
+const dt=t=>t==null?'–':new Date(t*1000).toLocaleString('ko',{hour12:false,timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})
+const dur=s=>{if(s==null)return'–';const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d}일 ${h}시간`:h?`${h}시간 ${m}분`:`${m}분`}
+const R=[[5,'5분'],[15,'15분'],[60,'1시간'],[360,'6시간'],[1440,'24시간'],[10080,'7일']]
+function rg(){$('rg').innerHTML=R.map(([m,l])=>`<button aria-pressed="${m==min}" onclick="min=${m};rg();load()">${l}</button>`).join(' ')}
+function chart(id,title,ser,fmt,cap,note){const W=400,H=170,L=46,B=20,T=8,n=D.ts.length,mx=Math.max(cap||0,...ser.flatMap(s=>s.d.filter(v=>v!=null)))*(cap?1:1.1)||1
+const x=i=>L+(W-L-6)*(n<2?0:i/(n-1)),y=v=>H-B-(H-B-T)*Math.min(v,mx)/mx;let g=''
+for(const k of[0,.5,1])g+=`<line x1="${L}" x2="${W-6}" y1="${y(mx*k)}" y2="${y(mx*k)}" stroke="var(--line)"/><text x="${L-5}" y="${y(mx*k)+4}" text-anchor="end" font-size="10" fill="var(--sub)">${fmt(mx*k)}</text>`
+g+=`<text x="${L}" y="${H-5}" font-size="10" fill="var(--sub)">${tm(D.ts[0])}</text><text x="${W-6}" y="${H-5}" text-anchor="end" font-size="10" fill="var(--sub)">${tm(D.ts[n-1])}</text>`
+for(const s of ser){let p='',pen=0;s.d.forEach((v,i)=>{if(v==null){if(!s.gap)pen=0;return}p+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);if(!pen)p+='h.01';pen=1});g+=`<path d="${p}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`}
+return{html:`<div class="card"><h2>${title}${note?` <span class="sub">${note}</span>`:''}</h2>${ser.length>1?`<div class="lg">${ser.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`:''}<svg id="${id}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${title}">${g}</svg></div>`,bind(){const e=$(id);e.onmousemove=v=>{const r=e.getBoundingClientRect(),px=(v.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((px-L)/(W-L-6)*(n-1))));$('tip').innerHTML=tm(D.ts[i])+ser.map(s=>`<br>${s.n} <b>${fmt(s.d[i])}</b>`).join('');Object.assign($('tip').style,{display:'block',left:Math.min(innerWidth-170,v.clientX+12)+'px',top:v.clientY+12+'px'})};e.onmouseleave=()=>$('tip').style.display='none'}}}
+const tb=(h,r)=>r.length?`<table><tr>${h.map(x=>`<th class="${x[0]=='<'?'l':''}">${x.replace('<','')}</th>`).join('')}</tr>${r.map(c=>'<tr>'+c.map((x,i)=>`<td class="${h[i][0]=='<'?'l':''}">${x}</td>`).join('')+'</tr>').join('')}</table>`:'<div class="sub">아직 기록이 없습니다.</div>'
+const hot=(v,l)=>v>=l?`<span class="bad">${ms(v)}</span>`:ms(v),lvl=(v,w,b)=>v==null?'':v>=b?'bad':v>=w?'warn':'',tile=([a,b,e,c])=>`<div class="card"><div class="sub">${a}</div><div class="v ${c||''}">${b}</div><div class="sub">${e}</div></div>`
+const S=(n,d,i,gap)=>({n,d,c:`var(--s${i})`,gap}),pc=v=>f(v)+(v==null?'':'%')
+function health(){const h=D.health;if(!h){$('hstat').innerHTML='<div class="sub">건강 기록이 아직 없습니다.</div>';return[]}
+const n=h.now,w=h.hw||{},A=h.alerts,lv=A.some(a=>a[0]=='bad')?'bad':A.length?'warn':'ok'
+$('hstat').className='card st '+lv;$('hstat').innerHTML=`<div class="big ${lv}">${{ok:'정상',warn:'주의',bad:'위험'}[lv]}</div><div>${A.length?`<ul>${A.map(([l,a,b])=>`<li><b class="${l}">${E(a)}</b> ${E(b)}</li>`).join('')}</ul>`:'모든 항목이 기준 안에 있습니다.'}<div class="sub">건강 항목 마지막 확인 ${tm(n.t)} · 30초마다 · 기록 ${D.keep_days}일 보관</div></div>`
+$('htiles').innerHTML=[['CPU 온도',f(n.temp_cpu,1)+'°C',`GPU ${f(n.temp_gpu,0)}°C · 보드 ${f(n.temp_board,0)}°C`,lvl(n.temp_cpu,70,80)],
+['디스크 (/)',f(n.disk_pct,1)+'%',gb(n.disk_free)+' 남음',lvl(n.disk_pct,80,90)],
+['전원',n.ac?'어댑터':'배터리',`배터리 ${f(n.bat)}% · ${E(n.bat_state)} · 수명 ${f(w.bat_wear)}%`,n.ac===0?'warn':''],
+['API 헬스',n.api_ok?'정상':'응답 없음',`${ms(n.api_ms)} · 가동률 ${f(h.api_up*100,2)}%`,n.api_ok?'ok':'bad'],
+['인터넷',n.net_ms==null?'끊김':ms(n.net_ms),'외부(1.1.1.1) 연결 시간',n.net_ms==null?'bad':''],
+['가동 시간',dur(n.uptime),`실패한 systemd 서비스 ${f(n.failed)}개`],
+['SSH 공격 시도',f(h.sec.found)+'회',`24시간 · fail2ban 차단 ${f(h.sec.ban)}회`],
+['SSD',w.wear_left==null?'–':`수명 ${w.wear_left}%`,`${f(w.power_h)}시간 사용 · 불량 ${f(w.bad)} · ${f(w.ssd_temp)}°C`,w.bad?'warn':'']].map(tile).join('')
+const s=h.s,cs=[chart('h1','온도',[S('CPU',s.temp_cpu,1,1),S('GPU',s.temp_gpu,2,1),S('보드',s.temp_board,3,1)],v=>v==null?'–':f(v)+'°C',90),
+chart('h2','API 헬스체크 응답',[S('/health',s.api_ms,1,1)],ms,0,'nginx → FastAPI'),chart('h3','인터넷 연결 시간',[S('1.1.1.1',s.net_ms,1,1)],ms),
+chart('h4','SSH 접속 시도 (fail2ban)',[S('시도',s.found,2),S('차단',s.ban,1)],v=>f(v),2*Math.ceil(Math.max(1,...s.found)/2))]
+$('hcharts').innerHTML=cs.map(x=>x.html).join('')
+$('cst').innerHTML=tb(['<이름','<상태','<헬스체크','재시작 (누적)','<실행 시작'],h.containers.map(c=>[E(c.name),c.state=='running'?`<span class="ok">실행 중</span>`:`<span class="bad">${E(c.state)}</span>`,c.health=='healthy'?'<span class="ok">healthy</span>':c.health?`<span class="bad">${E(c.health)}</span>`:'<span class="sub">없음</span>',c.delta?`<span class="warn">${c.restarts} (+${c.delta})</span>`:f(c.restarts),dt(c.started)]))
+$('atk').innerHTML=tb(['<IP','시도','<마지막'],h.top.map(a=>[`<code>${E(a.ip)}</code>`,f(a.n),dt(a.last)]))
+return cs}
+function draw(){const d=D,s=d.s,n=d.now||{},c=k=>d.cont[k]||{cpu:[],mem:[],last:[]},[A,P,W]=['chagok-api-1','chagok-db-1','chagok-web-1'].map(c)
+$('st').textContent=`갱신 ${tm(d.t1)} · 자원 5초 · 건강 30초마다 기록 · 상시 수집 시작 ${dt(d.started)}`
+$('testbar').innerHTML=d.test?`<div class="card full test"><b>성능 테스트 기록 중</b> ${E(d.test.name||'')} · ${dt(d.test.t0)}부터 · 끝나면 <code>./perfmon stop</code></div>`:''
+const hc=health()
+$('tiles').innerHTML=[['서버 CPU',f(n.cpu)+'%','최고 '+f(d.peak_cpu?.[1])+'%'],['RAM',f(n.mem_pct)+'%',gb(n.mem_used)+' 사용 · 스왑 '+gb(n.swap)],['부하 (1분)',f(n.load1,2),'코어 4개'],['API CPU (1코어 기준)',f(A.last[1])+'%','최고 '+f(A.cpu_max)+'%'],['API p95',ms(d.p95),'중앙값 '+ms(d.p50)],['API 요청',f(d.reqs)+'건',`4xx ${f(d.err4)} · 5xx ${f(d.err5)}`],['접속 IP',f(d.ips)+'개','이 구간']].map(tile).join('')
+$('find').innerHTML=d.findings.length?`<ul>${d.findings.map(([a,b])=>`<li><b>${E(a)}</b> ${E(b)}</li>`).join('')}</ul>`:'<div class="sub">기준을 넘은 항목이 없습니다.</div>'
+const cs=[chart('c1','서버 CPU',[S('전체',s.cpu,1),S('가장 바쁜 코어',s.core,2)],pc,100),chart('c2','서버 RAM',[S('사용률',s.mem,1)],pc,100),chart('c3','컨테이너 CPU (100% = 1코어)',[S('API',A.cpu,1),S('DB',P.cpu,2),S('웹',W.cpu,3)],pc,100),chart('c4','컨테이너 메모리',[S('API',A.mem,1),S('DB',P.mem,2),S('웹',W.mem,3)],v=>v==null?'–':f(v/2**20)+'MB'),chart('c5','API 응답 시간',[S('중앙값',s.p50,1,1),S('p95',s.p95,2,1)],ms),chart('c7','초당 API 요청',[S('요청/초',s.rps,1)],v=>f(v,2)),chart('c8','DB 연결',[S('연결',s.conn,1),S('실행 중',s.active,2)],v=>f(v,1))]
+if(d.pages.length)cs.splice(5,0,chart('c6','화면 로딩 p95',[S('p95',s.page95,1,1)],ms))
+$('charts').innerHTML=cs.map(x=>x.html).join('');[...hc,...cs].forEach(x=>x.bind())
+$('pagesc').style.display=d.pages.length||d.test?'':'none';$('agc').style.display=d.agents.length?'':'none'
+$('pages').innerHTML=tb(['화면','횟수','중앙값','p95','최대','<최대 시 가장 느린 API','API 시간','다 뜨기 전 이동','30초 초과','<최악 시각'],d.pages.map(p=>[E(p.title)+` <span class="sub">#${E(p.page)}</span>`,f(p.n),ms(p.p50),hot(p.p95,3000),ms(p.max),`<code>${E(p.api)}</code>`,ms(p.api_ms),f(p.left),f(p.to),tm(p.worst)]))
+$('apis').innerHTML=tb(['<API','횟수','중앙값','p95','최대','총 소요','4xx','5xx','<최악 시각'],d.apis.slice(0,25).map(a=>[`<code>${E(a.route)}</code>`,f(a.n),ms(a.p50),hot(a.p95,1000),ms(a.max),ms(a.total),f(a.e4),a.e5?`<span class="bad">${a.e5}</span>`:0,tm(a.worst)]))
+$('sq').innerHTML=tb(['<시각','최대','<대기','<쿼리'],d.slowq.map(q=>[tm(q.t),ms(q.ms),E(q.wait),`<code>${E(q.q)}</code>`]))
+$('ag').innerHTML=tb(['<계정','화면 수','p95','오류','<마지막 활동'],d.agents.map(a=>[E(a.name),f(a.n),ms(a.p95),f(a.err),tm(a.last)]))}
+async function load(){clearTimeout(timer);try{const r=await fetch('/api?min='+min);if(!r.ok)throw 0;D=await r.json();draw()}catch(e){$('st').innerHTML='<span class="bad">수집기에 연결할 수 없습니다. systemctl --user status perfmon 을 확인하세요.</span>'}timer=setTimeout(load,min<=60?5000:30000)}
+rg();load()</script></body></html>
