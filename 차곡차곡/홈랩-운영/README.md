@@ -25,6 +25,7 @@ CPU·디스크는 2026-12-31 `lscpu`, `lsblk`, `free`로 확인했습니다.
 | 서버 연결 | 구축 당시 Wi-Fi. |
 | 내부 IP | 공유기 DHCP 예약으로 고정 |
 | 외부 접속 | 포트포워딩을 통한 SSH |
+| 서비스 공개 | Cloudflare Tunnel (서비스용 포트는 열지 않음) |
 
 ```mermaid
 flowchart LR
@@ -39,6 +40,10 @@ flowchart LR
 - 외부 포트는 기본 22번이 아닌 다른 번호를 사용
 
 공인 IP, 내부 IP, 포트 번호, 계정 이름은 공개하지 않습니다.
+
+## 외부 공개
+
+`chagokparking.com`으로 들어온 요청을 Cloudflare Tunnel로 받아 차곡차곡의 웹과 API를 제공합니다. 구조와 시험 결과: [홈서버 외부 공개](./외부-공개)
 
 ## 모니터링
 
